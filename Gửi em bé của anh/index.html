@@ -1,0 +1,60 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Woman's Day</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <h1>🎉 Chúc mừng 🎉</h1>
+    <h1> Ngày Phụ nữ Việt Nam 20/10 </h1>
+    <h2> Nhập tên bé để nhập quà nè 😘😘😘</h2>
+    </br>
+    <input type="text" name="ten" placeholder="Nhập họ và tên của bé:">
+    </br>
+    <h1></h1>
+    <a href="flower.html" id="link"><button id="flower-button">Bấm để nhận quà</button></a>
+    <p id="thongbao"></p>
+
+    <!-- 🌸 Script kiểm tra tên -->
+    <script>
+      const link = document.getElementById("link");
+      const tenInput = document.querySelector('input[name="ten"]');
+      const thongbao = document.getElementById("thongbao");
+
+      link.addEventListener("click", function(event) {
+        const ten = tenInput.value.trim().toLowerCase(); // chuyển thành chữ thường hết
+        const hopLe = ["vũ thu uyên", "vu thu uyen"]; // chấp nhận có hoặc không dấu
+
+        if (!hopLe.includes(ten)) {
+          event.preventDefault(); // chặn chuyển trang
+          thongbao.textContent = "❌ Xin lỗi, bạn không đủ tầm quan trọng!";
+        } else {
+          thongbao.textContent = "Đúng người rồi chào mừng bé 🎉🎉🎉";
+        }
+      });
+    </script>
+
+    <!-- 💖 Thêm hiệu ứng mưa tim -->
+    <script>
+      function taoTim() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.textContent = '💖';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+        heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }
+
+      setInterval(taoTim, 200);
+    </script>
+
+</body>
+</html>
